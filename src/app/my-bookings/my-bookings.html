@@ -1,0 +1,47 @@
+<div class="container my-bookings">
+
+  <h2 class="text-center mb-4">My Bookings</h2>
+
+  <div *ngIf="loading" class="text-center p-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p>Fetching your bookings...</p>
+  </div>
+
+  <div *ngIf="!loading && bookings.length === 0" class="text-center no-bookings-box">
+    <p>You haven't booked any services yet.</p>
+    <button class="btn btn-primary" routerLink="/services">
+      Explore Services
+    </button>
+  </div>
+
+  <div *ngIf="!loading && bookings.length > 0">
+    <div *ngFor="let booking of bookings" class="booking-card">
+
+      <div class="header">
+        <span class="service">{{ booking.serviceName }}</span>
+        <span class="status-badge" [ngClass]="statusClass(booking.status)">
+          {{ booking.status }}
+        </span>
+      </div>
+
+      <div class="body">
+        <div class="info-row">
+          <strong><i class="fa fa-map-marker"></i> Address:</strong> {{ booking.address }}
+        </div>
+        <div class="info-row">
+          <strong><i class="fa fa-user-gear"></i> Provider:</strong> 
+          <span [class.text-muted]="!booking.providerName">
+            {{ booking.providerName || 'Assigning soon...' }}
+          </span>
+        </div>
+        <div class="info-row">
+          <strong><i class="fa fa-phone"></i> Contact:</strong> {{ booking.phone || 'N/A' }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

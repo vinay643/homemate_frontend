@@ -1,0 +1,118 @@
+<!-- <div class="booking-wrapper">
+  <div *ngIf="role !== 'USER'" class="text-center p-4">
+    <h4 class="text-danger">Only logged-in users can book services.</h4>
+    <button class="btn btn-primary" routerLink="/login">Login to Book</button>
+  </div>
+
+  <div *ngIf="role === 'USER'">
+    <div class="booking-card shadow p-4">
+      <h2 class="booking-title text-primary text-center mb-3">Book a Service</h2>
+
+      <form [formGroup]="bookingForm" novalidate>
+
+        <div class="form-floating mb-3">
+          <input
+            formControlName="serviceName"
+            type="text"
+            class="form-control form-control-lg"
+            placeholder="Service Name"
+            readonly
+          />
+          <label>Service</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input
+            formControlName="address"
+            type="text"
+            class="form-control form-control-lg"
+            placeholder="Enter Address"
+            [ngClass]="{'is-invalid': f.address.invalid && f.address.touched}"
+          />
+          <label>Address</label>
+          <div *ngIf="f.address.invalid && f.address.touched" class="invalid-feedback">
+            Address must be at least 10 characters.
+          </div>
+        </div>
+
+        <button
+          class="btn btn-gradient btn-lg w-100"
+          [disabled]="bookingForm.invalid"
+          (click)="bookService()"
+        >
+          Confirm Booking
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+ -->
+<div class="booking-container">
+
+  <!-- ✅ Service Info -->
+  <div *ngIf="selectedService" class="service-info-card shadow rounded mb-4">
+
+    <div class="service-img-wrapper">
+      <img [src]="selectedService.image" alt="{{ selectedService.name }}">
+    </div>
+
+    <div class="service-text p-3 text-center">
+      <h2 class="fw-bold">{{ selectedService.name }}</h2>
+      <p class="text-muted">{{ selectedService.description }}</p>
+      <h4 class="text-primary">₹{{ selectedService.price }}</h4>
+    </div>
+
+  </div>
+
+  <!-- 🚫 Not USER -->
+  <div *ngIf="role !== 'USER'" class="text-center p-4">
+    <h5 class="text-danger">Please login as User to book this service.</h5>
+    <button class="btn btn-primary" routerLink="/login">Login</button>
+  </div>
+
+  <!-- ✅ Booking Form -->
+  <div *ngIf="role === 'USER'">
+    <div class="booking-form-card shadow p-4">
+
+      <h4 class="mb-3">Enter Your Address to Book</h4>
+
+      <form [formGroup]="bookingForm" novalidate>
+
+        <div class="form-floating mb-3">
+          <input
+            formControlName="address"
+            type="text"
+            class="form-control"
+            placeholder="Enter your address"
+            [ngClass]="{
+              'is-invalid': bookingForm.controls.address.invalid &&
+                            bookingForm.controls.address.touched
+            }"
+          >
+          <label>Your Address</label>
+
+          <div
+            *ngIf="bookingForm.controls.address.invalid &&
+                   bookingForm.controls.address.touched"
+            class="invalid-feedback"
+          >
+            Address must be at least 10 characters.
+          </div>
+        </div>
+        
+
+        <button
+          class="btn btn-primary w-100"
+          [disabled]="bookingForm.invalid"
+          (click)="bookService()"
+        >
+          Confirm Booking
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+</div>

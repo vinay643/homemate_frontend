@@ -1,0 +1,23 @@
+<h2>Manage Providers</h2>
+
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Skill</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of providers">
+    <td>{{ p.name }}</td>
+    <td>{{ p.skill }}</td>
+    <td>{{ p.available ? 'Available' : 'Unavailable' }}</td>
+    <td>
+      <button class="btn btn-warning btn-sm"
+              (click)="toggleAvailability(p)">
+        Toggle
+      </button>
+    </td>
+  </tr>
+</table>
+

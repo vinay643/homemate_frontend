@@ -1,0 +1,63 @@
+<div class="admin-container">
+
+  <h2 class="title">Manage Bookings</h2>
+
+  <div *ngIf="loading" class="text-center p-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading bookings...</span>
+    </div>
+  </div>
+
+  <p *ngIf="!loading && bookings.length === 0" class="text-center no-data">
+    No bookings available at the moment.
+  </p>
+
+  <table *ngIf="!loading && bookings.length > 0" class="booking-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Service</th>
+        <th>Provider</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of bookings">
+        <td>#{{ b.id }}</td>
+        <td>{{ b.userName }}</td>
+        <td>{{ b.serviceName }}</td>
+        <td>
+          <span class="badge bg-light text-dark">
+            {{ b.providerName || 'Not Assigned' }}
+          </span>
+        </td>
+        <td>{{ b.phone }}</td>
+
+        <td>
+          <span class="status-label" [ngClass]="b.status.toLowerCase()">
+            {{ b.status }}
+          </span>
+        </td>
+
+        <td>
+          <button
+            class="btn-complete"
+            *ngIf="b.status !== 'COMPLETED'"
+            (click)="completeBooking(b.id)"
+          >
+            Complete
+          </button>
+
+          <span *ngIf="b.status === 'COMPLETED'" class="done-text">
+            <i class="fa fa-check-circle"></i> Completed
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

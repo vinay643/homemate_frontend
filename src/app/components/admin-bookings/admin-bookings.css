@@ -1,0 +1,64 @@
+.admin-container {
+  padding: 30px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.booking-table th {
+  background: #f8f9fa;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.status.assigned {
+  background: #0d6efd;
+}
+
+.status.requested {
+  background: #6c757d;
+}
+
+.status.completed {
+  background: #198754;
+}
+
+.status.payment_failed {
+  background: #dc3545;
+}
+
+.btn-complete {
+  padding: 6px 12px;
+  background: #198754;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.done {
+  color: #198754;
+  font-weight: 600;
+}

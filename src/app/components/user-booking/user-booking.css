@@ -1,0 +1,117 @@
+.booking-container {
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #f8f9fa, #ffffff);
+  min-height: 100vh;
+}
+
+/* ==============================
+   SERVICE INFO CARD
+   ============================== */
+
+.service-info-card {
+  max-width: 520px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.service-img-wrapper img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.service-text {
+  padding: 20px;
+}
+
+.service-text h2 {
+  margin-top: 8px;
+  font-size: 1.4rem;
+}
+
+.service-text p {
+  font-size: 0.95rem;
+  margin: 8px 0 12px;
+  color: #6c757d;
+}
+
+/* ==============================
+   BOOKING FORM CARD
+   ============================== */
+
+.booking-form-card {
+  max-width: 520px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  transition: box-shadow 0.25s ease;
+}
+
+.booking-form-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+.booking-form-card h4 {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ==============================
+   FORM ELEMENTS
+   ============================== */
+
+.form-control {
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
+
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* ==============================
+   BUTTON
+   ============================== */
+
+.btn-primary {
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.btn-primary:disabled {
+  background-color: #9bbcfb;
+  border-color: #9bbcfb;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 576px) {
+  .service-img-wrapper img {
+    height: 200px;
+  }
+
+  .service-text h2 {
+    font-size: 1.2rem;
+  }
+}

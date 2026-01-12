@@ -1,0 +1,29 @@
+<h2>Manage Services</h2>
+
+<table class="table" *ngIf="services.length > 0; else noData">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of services">
+      <td>{{ s.name }}</td>
+      <td>₹{{ s.price }}</td>
+      <td>
+        <button class="btn btn-danger btn-sm"
+                (click)="deleteService(s.id)">
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noData>
+  <div class="alert alert-info">
+    No services found or loading...
+  </div>
+</ng-template>
