@@ -1,44 +1,45 @@
-<!-- <app-navbar></app-navbar> -->
 
-<!-- Hero Section -->
-<section class="hero vh-75 text-white d-flex justify-content-center align-items-center text-center">
-  <div class="hero-text p-3">
-    <h1 class="display-4 fw-bold">Welcome to HomeMate</h1>
-    <p class="lead mt-3">Fast, trusted & affordable home services at your door.</p>
-    <button class="btn btn-lg btn-light mt-3" routerLink="/signup">Get Started</button>
-  </div>
-</section>
 
-<!-- Services Section -->
-<section class="services py-5">
-  <div class="container">
-    <h2 class="text-center fw-bold mb-5">Our Services</h2>
-    <div class="row g-4 justify-content-center">
-      <div class="col-md-6 col-lg-4" *ngFor="let svc of services">
-        <div class="service-card shadow rounded">
+<div class="container my-5">
 
-          <div class="service-img">
-            <img [src]="svc.image" alt="{{ svc.name }}" />
+  <h2 class="title text-center mb-4">Our Services</h2>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Discovering best services for you...</p>
+    </div>
+  }
+
+  @if (!loading) {
+    <div class="card-grid">
+
+      @for (service of services; track service.id) {
+        <div class="service-card" (click)="onServiceSelect(service)">
+
+          <div class="icon-wrapper">
+            <i
+              class="service-icon bi"
+              [ngClass]="getIcon(service.name)">
+            </i>
           </div>
 
-          <div class="service-info p-3">
-            <h5 class="fw-bold">{{ svc.name }}</h5>
-            <p class="text-muted">{{ svc.description }}</p>
-          </div>
+          <h3>{{ service.name }}</h3>
+          <p class="price">₹ {{ service.price }}</p>
 
-          <div class="service-btn text-center p-3">
-            <button
-              class="btn btn-gradient btn-sm"
-              (click)="onServiceSelect(svc)"
-            >
-              Book {{ svc.name }}
-            </button>
-          </div>
+          <button class="btn-book">
+            Book Now
+          </button>
 
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      } @empty {
+        <div class="text-center w-100">
+          <p class="text-muted">No services available right now.</p>
+        </div>
+      }
 
-<!-- <app-footer></app-footer> -->
+    </div>
+  }
+
+</div>
+
